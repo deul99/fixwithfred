@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>FixWithFred | Langley Handyman</title>
+  <link rel="stylesheet" href="/static/core/style.css">
+</head>
+<body class="page">
+  <header class="topbar">
+    <div class="brand">FixWithFred</div>
+    <nav class="nav">
+      <a href="/">Home</a>
+      <a href="/quote/new/">Get a Quote</a>
+      <a href="/recent/">Recent Jobs</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Langley Handyman Services</h1>
+      <p>IKEA installs, drywall repair, light plumbing, silicone work, moving pre-work.</p>
+      <div class="hero-actions">
+        <a class="btn" href="/quote/new/">Get a Quote</a>
+        <a class="btn btn-ghost" href="/recent/">Recently Done</a>
+      </div>
+      <p class="note">Service area: Langley only</p>
+    </section>
+
+    <section>
+      <h2>Services</h2>
+      <div class="grid">
+        {% for s in services %}
+          <div class="card">
+            <div class="card-title">{{ s.title }}</div>
+            <div class="card-desc">{{ s.desc }}</div>
+            <div class="card-actions">
+              <a class="btn btn-small" href="/quote/new/?service={{ s.key }}">Quote</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>© FixWithFred · Langley, BC</div>
+  </footer>
+</body>
+</html>
